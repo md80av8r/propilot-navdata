@@ -1,0 +1,33 @@
+name: Update nav data
+
+# Every day: if the FAA has a new CIFP cycle in effect, rebuild cifp_navdata.json
+# and manifest.json and commit them. TheProPilotApp downloads from this repo.
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 09:17 UTC daily
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build current cycle
+        run: python3 scripts/update_cycle.py
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "propilot-navdata bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add cifp_navdata.json manifest.json
+            git commit -m "Nav data cycle $(python3 -c 'import json;print(json.load(open("manifest.json"))["cycle"])')"
+            git push
+          else
+            echo "No change"
+          fi
