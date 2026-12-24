@@ -1,9 +1,9 @@
 {
-  "cycle": "2612",
-  "effective": "2026-11-26",
-  "expires": "2026-12-24",
-  "bytes": 5499538,
-  "sha256": "0d627b2c5cb081f5b6a8bad372687e4aab513a06596023cd0aa97c4790f231ff",
-  "source": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261126.zip",
-  "built": "2026-12-21T02:49:08+00:00"
+  "cycle": "2613",
+  "effective": "2026-12-24",
+  "expires": "2027-01-21",
+  "bytes": 5519247,
+  "sha256": "aa569d306253f7c0fe8df8a79fe701842b5108739bf462a5bb5d658dcd2eefae",
+  "source": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
+  "built": "2026-12-24T16:34:57+00:00"
 }
